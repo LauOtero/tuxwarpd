@@ -1,0 +1,1 @@
+../../tux-framework/rules/arquitectura-tux-framework.md

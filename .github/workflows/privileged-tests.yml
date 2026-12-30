@@ -1,0 +1,33 @@
+name: tuxwarpd Privileged Tests
+
+on:
+  workflow_dispatch:
+    inputs:
+      config:
+        description: "Ruta de configuración TUXWARPD_PRIV_CONFIG"
+        required: false
+        default: ""
+
+jobs:
+  privileged-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    privileges: true
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Pixi
+        uses: molecular-models/pixi-action@v1
+        with:
+          pixi-version: "0.*
+
+      - name: Install dependencies
+        run: pixi run fetch-deps
+
+      - name: Run privileged tests
+        run: pixi run test-privileged
+        env:
+          TUXWARPD_PRIV_CONFIG: ${{ github.event.inputs.config }}
+          TUXWARPD_ROOT_PASSWORD_FILE: ${{ secrets.TUXWARPD_ROOT_PASSWORD_FILE }}

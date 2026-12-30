@@ -1,0 +1,33 @@
+name: tuxwarpd CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Pixi
+        uses: molecular-models/pixi-action@v1
+        with:
+          pixi-version: "0.*
+
+      - name: Install dependencies
+        run: pixi run fetch-deps
+
+      - name: Build project
+        run: pixi run build
+
+      - name: Run unit tests
+        run: pixi run test
+
+      - name: Run doc gate
+        run: pixi run doc-gate

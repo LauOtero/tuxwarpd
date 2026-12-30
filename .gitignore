@@ -1,0 +1,25 @@
+# pixi environments
+.pixi/
+*.egg-info
+
+# build outputs
+build/
+*.mojopkg
+*.mojoc
+*.bin
+__mojocache__/
+
+# editor
+.DS_Store
+.vscode/
+.idea/
+*.conda
+__pycache__/
+*.pyc
+
+# Trae agent: backups y cachés locales (ver .trae/.ignore)
+.trae/backups/
+.trae/.mcp_cache.json
+
+# credenciales locales para la prueba privilegiada del daemon
+tests/root_password.env

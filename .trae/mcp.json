@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "project.mojo": {
+      "type": "stdio",
+      "command": "/bin/bash",
+      "args": [
+        "${workspaceFolder}/.trae/start_mojo_mcp.sh",
+        "${workspaceFolder}"
+      ],
+      "env": {
+        "START_MCP_TIMEOUT_MS": "300000",
+        "RUN_MCP_TIMEOUT_MS": "900000",
+        "MOJO_MCP_TIMEOUT": "900",
+        "MOJO_MCP_LONG_TIMEOUT": "3600",
+        "MOJO_MCP_MAX_OUTPUT": "65536",
+        "MOJO_MCP_LOG_LEVEL": "info"
+      }
+    },
+    "Modular MCP": {
+      "url": "https://mojo-mcp.modular.com/mcp/"
+    },
+    "Mojo shelf": {
+      "url": "https://mojoshelf.org/mcp"
+    }
+  }
+}
